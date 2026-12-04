@@ -16,9 +16,9 @@ describe("semantic lint workflow", () => {
       "- uses: astral-sh/setup-uv@",
       "- run: bun semantic",
       "run: make spelling",
-      "uv tool install --python 3.14 nixie-cli==1.1.0",
-      "cargo +1.95.0 install merman-cli",
-      `--version "=${makeVariableSigil}{MERMAN_CLI_VERSION}" --locked`,
+      "leynos/shared-actions/.github/actions/install-nixie@",
+      "nixie-version: '1.1.0'",
+      `merman-version: ${makeVariableSigil}{{ env.MERMAN_CLI_VERSION }}`,
       "run: make nixie",
     ];
     const indices = orderedSteps.map((step) => workflow.indexOf(step));
