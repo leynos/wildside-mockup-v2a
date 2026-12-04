@@ -47,5 +47,8 @@ spelling: ## Enforce en-GB-oxendict spelling and shared phrase corrections
 	$(TYPOS_CONFIG_BUILDER) gate --repository . --scope all
 
 nixie: ## Validate Mermaid diagrams
-	cargo install merman-cli --version "=$(MERMAN_CLI_VERSION)" --locked
+	@command -v merman-cli >/dev/null || { \
+		echo "merman-cli $(MERMAN_CLI_VERSION) is required; CI gets it from the" \
+		     "install-nixie action, and a workstation can use cargo binstall" \
+		     "merman-cli@$(MERMAN_CLI_VERSION)" >&2; exit 1; }
 	$(NIXIE) --no-sandbox

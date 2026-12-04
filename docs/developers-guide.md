@@ -75,9 +75,10 @@ repository-specific `typos.local.toml` overlay. Do not edit the generated file
 directly. `make spelling` refreshes the untracked shared dictionary cache when
 its authority is newer and regenerates the tracked file; commit the result.
 
-Run `make nixie` to validate Mermaid diagrams. The target installs the Merman
-CLI 0.7.0 dependency before invoking Nixie CLI 1.1.0. CI provisions the same
-versions.
+Run `make nixie` to validate Mermaid diagrams. The target needs the Merman CLI
+0.7.0 dependency on `PATH` (it stops with install guidance when it is missing)
+and then invokes Nixie CLI 1.1.0. CI provisions the same versions with the
+shared `install-nixie` action.
 
 ## Markdown formatting and lint
 
