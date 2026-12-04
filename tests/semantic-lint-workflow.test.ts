@@ -17,6 +17,8 @@ describe("semantic lint workflow", () => {
       "- run: bun semantic",
       "run: make spelling",
       "leynos/shared-actions/.github/actions/install-nixie@",
+      "nixie-version: '1.1.0'",
+      `merman-version: ${makeVariableSigil}{{ env.MERMAN_CLI_VERSION }}`,
       "run: make nixie",
     ];
     const indices = orderedSteps.map((step) => workflow.indexOf(step));
