@@ -1,5 +1,11 @@
 # Assistant Instructions
 
+## What Not to Optimize Yet
+
+Do not invest effort in build automation, build pipeline work, estate-wide
+tooling rollouts, or large-scale refactoring for this prototype. Leave that
+work to the full product. Keep the checks that already exist passing.
+
 ## Code Style and Structure
 
 - **Code is for humans.** Write your code with clarity and empathy—assume a
